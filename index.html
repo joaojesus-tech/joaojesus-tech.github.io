@@ -1,282 +1,360 @@
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  🌐 O MEU SITE — modelo da aula do AMS
-  =====================================================================
-
-  Este arquivo é o seu site inteiro. Ele tem três partes:
-
-    1. O CSS (dentro de <style>): é a ROUPA do site.
-       Cores, letras, tamanhos, cantos arredondados.
-
-    2. O HTML (dentro de <body>): é o ESQUELETO do site.
-       Os títulos, os textos e as listas.
-
-    3. O ROBÔ (dentro de <script>, lá no fim): faz o site se
-       atualizar sozinho quando você muda alguma coisa, sem F5.
-       Não precisa mexer nele.
-
-  Este texto aqui é um COMENTÁRIO: um bilhete para você, que o
-  navegador não mostra na página. No HTML, o comentário começa com
-  os sinais "menor, exclamação, traço, traço" e termina com
-  "traço, traço, maior". No CSS, começa com /* e termina com */.
-
-  🔒 REGRA DE PRIVACIDADE (vale para todo mundo):
-     Este site é PÚBLICO: qualquer pessoa na internet pode ver.
-     Por isso, fale de um INTERESSE seu (hobby, jogo, time, banda...).
-     ✅ Pode: só o seu primeiro nome ou um apelido (e é opcional).
-     ❌ Não pode: foto do seu rosto (nem de colegas), nome da escola,
-        cidade, telefone, e-mail, endereço ou rede social.
-  =====================================================================
--->
 <html lang="pt-BR">
 <head>
-  <!-- "charset" faz os acentos e os emojis aparecerem certinho. -->
-  <meta charset="utf-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Entomology</title>
 
-  <!-- Esta linha deixa o site bonito no celular (não precisa mexer). -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap');
 
-  <!-- ✏️ TROQUE: o texto que aparece na aba do navegador. -->
-  <title>Eu curto astronomia</title>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  <style>
-    /*
-      ===============================================================
-      🎨 CSS = a ROUPA do site
-      ===============================================================
-      Cada bloco funciona assim:
+body {
+  background: #080808;
+  color: #e5ded8;
+  font-family: 'Inter', sans-serif;
+}
 
-        quem { propriedade: valor; }
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0c0b0b;
+  border-bottom: 1px solid #332020;
+}
 
-      "quem" diz QUAL parte da página vai mudar (ex.: h1 = o título).
-      Dentro das chaves { } vão as mudanças, uma por linha,
-      sempre terminando com ponto e vírgula ;
+.logo {
+  font-family: 'Cinzel', serif;
+  color: #a52b32;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
 
-      Cores podem ser escritas em inglês (red, gold, white...)
-      ou com um código que começa com # (ex.: #ff7a59).
-      Procure "color picker" no Google para achar o código de qualquer cor.
-    */
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
 
+nav a:hover {
+  color: #c33b42;
+}
 
-    /* ----- A PÁGINA INTEIRA (o fundo atrás de tudo) ----- */
-    body {
-      /* ✏️ TROQUE: a cor de fundo da página.
-         Aqui é um degradê (uma cor virando outra) de cima para baixo.
-         Quer uma cor só? Apague a linha de baixo e escreva, por exemplo:
-         background: #1b1b3a;                                          */
-      background: linear-gradient(#1b1b3a, #4b2a6b);
+/* CAPA */
 
-      /* ✏️ TROQUE: o tipo de letra do site todo.
-         Experimente: Verdana, Georgia, "Courier New", "Comic Sans MS",
-         "Trebuchet MS" ou Impact. Se o computador não tiver a primeira,
-         ele usa a próxima da lista.                                    */
-      font-family: "Trebuchet MS", Verdana, sans-serif;
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  background:
+    linear-gradient(90deg, #050505 5%, #050505dd 45%, #05050533),
+    url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=90')
+    center/cover;
+}
 
-      /* Espaço entre a borda da tela e o cartão. */
-      padding: 24px 16px;
+.hero-content {
+  max-width: 650px;
+}
 
-      /* Tira a margem que o navegador põe sozinho. */
-      margin: 0;
+.hero small {
+  color: #bb333b;
+  letter-spacing: 5px;
+}
 
-      /* Faz o fundo cobrir a tela toda, mesmo com pouco texto. */
-      min-height: 100vh;
-      box-sizing: border-box;
-    }
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.1;
+  margin: 25px 0;
+}
 
+.hero p {
+  color: #aaa;
+  line-height: 1.9;
+  max-width: 470px;
+}
 
-    /* ----- O CARTÃO (a caixa clara no meio, com o conteúdo) ----- */
-    main {
-      /* ✏️ TROQUE: a cor do cartão. */
-      background: #fff8e7;
+.hero button {
+  margin-top: 30px;
+  background: #8f252c;
+  border: 1px solid #a33a40;
+  padding: 16px 30px;
+  color: white;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
 
-      /* ✏️ TROQUE: a cor do texto. */
-      color: #2b2250;
+.hero button:hover {
+  background: #b52d36;
+}
 
-      /* Espaço entre a borda do cartão e o texto de dentro. */
-      padding: 32px 24px;
+/* GALERIA */
 
-      /* ✏️ TROQUE: o quanto os cantos são arredondados.
-         0px = cantos retos · 40px = bem redondinho.                    */
-      border-radius: 24px;
+section {
+  padding: 80px 9%;
+}
 
-      /* Largura máxima do cartão. No celular ele encolhe sozinho. */
-      max-width: 640px;
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
 
-      /* "auto" nas laterais centraliza o cartão na tela. */
-      margin: 24px auto;
+.subtitle {
+  color: #777;
+  margin-bottom: 45px;
+  font-size: 14px;
+}
 
-      /* Espaço entre as linhas de texto (deixa mais fácil de ler). */
-      line-height: 1.5;
-    }
+.insect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
 
+.card {
+  background: #111;
+  border: 1px solid #292020;
+  transition: .4s;
+  overflow: hidden;
+}
 
-    /* ----- O EMOJI GRANDE lá em cima ----- */
-    .emoji {
-      /* ✏️ TROQUE: o tamanho do emoji. */
-      font-size: 80px;
-      text-align: center;
-      margin: 0;
-    }
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #a52b32;
+  box-shadow: 0 10px 35px #500d1233;
+}
 
+.card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(.75) contrast(1.2) saturate(.8);
+  transition: .5s;
+  background: #050505;
+}
 
-    /* ----- O TÍTULO PRINCIPAL (h1) ----- */
-    h1 {
-      /* ✏️ TROQUE: a cor do título. */
-      color: #ff7a59;
+.card:hover img {
+  filter: brightness(.95) contrast(1.2);
+  transform: scale(1.03);
+}
 
-      /* ✏️ TROQUE: o tamanho do título. */
-      font-size: 40px;
+.card-content {
+  padding: 24px;
+}
 
-      /* center = no meio · left = à esquerda · right = à direita */
-      text-align: center;
-      margin: 8px 0 16px;
+.tag {
+  color: #b6373d;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
 
-      /* Linhas mais juntinhas quando o título quebra (no celular). */
-      line-height: 1.2;
-    }
+.card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  margin: 14px 0;
+}
 
+.card p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+}
 
-    /* ----- OS PARÁGRAFOS (p) ----- */
-    p {
-      /* ✏️ TROQUE: o tamanho das letras do texto. */
-      font-size: 20px;
-    }
+.card a {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  color: #c33b42;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
 
+/* SOBRE */
 
-    /* ----- OS SUBTÍTULOS ("3 coisas que eu curto", "Quero aprender") ----- */
-    .subtitulo {
-      /* ✏️ TROQUE: a cor dos subtítulos. */
-      color: #6b3fa0;
-      font-size: 24px;
-      font-weight: bold;
-      margin: 32px 0 12px;
-    }
+.about {
+  background: #111010;
+  border-top: 1px solid #302020;
+}
 
+.about p {
+  color: #999;
+  max-width: 750px;
+  line-height: 2;
+}
 
-    /* ----- A LISTA (ul) ----- */
-    ul {
-      /* Tira as bolinhas da lista: os emojis já fazem esse papel. */
-      list-style: none;
-      padding: 0;
-    }
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border-top: 1px solid #292020;
+}
 
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
 
-    /* ----- CADA ITEM DA LISTA (li) ----- */
-    li {
-      /* ✏️ TROQUE: a cor da caixinha de cada item. */
-      background: #ffe3c2;
+  nav a {
+    margin: 0 8px;
+  }
 
-      font-size: 20px;
-      padding: 12px 16px;
-      border-radius: 12px;
-
-      /* Espaço entre um item e outro. */
-      margin-bottom: 10px;
-    }
-
-
-    /* ----- O RODAPÉ (a linha pequena no final) ----- */
-    .rodape {
-      font-size: 16px;
-      text-align: center;
-      opacity: 0.7;  /* deixa o texto um pouco mais clarinho */
-      margin-top: 32px;
-    }
-  </style>
+  .hero {
+    padding: 65px 8%;
+  }
+}
+</style>
 </head>
 
 <body>
-  <!--
-    =================================================================
-    🦴 HTML = o ESQUELETO do site
-    =================================================================
-    O HTML é feito de "etiquetas" (tags). Cada parte abre e fecha:
 
-      <p>   abre um parágrafo
-      </p>  fecha o parágrafo (repare na barra /)
+<header>
+  <div class="logo">DARK ENTOMOLOGY</div>
 
-    O texto que você vê na página fica ENTRE a abertura e o fechamento.
-    Troque só o texto e tome cuidado para não apagar os < > nem a /.
-  -->
+  <nav>
+    <a href="#inicio">INÍCIO</a>
+    <a href="#especies">ESPÉCIES</a>
+    <a href="#sobre">SOBRE</a>
+  </nav>
+</header>
 
-  <!-- <main> é o cartão claro do meio. Tudo do site fica aqui dentro. -->
-  <main>
+<div class="hero" id="inicio">
+  <div class="hero-content">
+    <small>ARQUIVO ENTOMOLÓGICO</small>
 
-    <!-- ✏️ TROQUE: o emoji que combina com o seu interesse.
-         No Windows, aperte a tecla Windows + ponto (.) para abrir os emojis. -->
-    <p class="emoji">🔭</p>
+    <h1>O LADO SOMBRIO DA NATUREZA</h1>
 
-    <!-- ✏️ TROQUE: o título do seu site. <h1> é o título principal. -->
-    <h1>Eu curto astronomia</h1>
-
-    <!-- ✏️ TROQUE: uma ou duas frases contando sobre o seu interesse. -->
     <p>
-      Eu adoro olhar o céu à noite. Gosto de descobrir
-      o nome das estrelas e de imaginar como seria viajar até outro planeta.
+      Entre no universo dos insetos mais estranhos,
+      misteriosos e fascinantes do planeta.
+      Descubra criaturas que parecem pertencer
+      a outro mundo.
     </p>
 
-    <!-- ✏️ TROQUE: o subtítulo da lista. -->
-    <p class="subtitulo">3 coisas que eu curto</p>
+    <button onclick="location.href='#especies'">
+      EXPLORAR CRIATURAS
+    </button>
+  </div>
+</div>
 
-    <!-- <ul> é uma lista. Cada <li> é um item dela.
-         ✏️ TROQUE o texto de cada item. Quer mais um item?
-         Copie uma linha inteira de <li> até </li> e cole embaixo. -->
-    <ul>
-      <li>🪐 Ver os anéis de Saturno no telescópio</li>
-      <li>🌑 Acompanhar as fases da Lua</li>
-      <li>🚀 Assistir a lançamentos de foguetes ao vivo</li>
-    </ul>
+<section id="especies">
 
-    <!-- ✏️ TROQUE: mais uma parte do site, com um subtítulo e um texto. -->
-    <p class="subtitulo">Quero aprender</p>
-    <p>
-      Um dia quero criar um aplicativo que mostra quais planetas
-      dá para ver no céu em cada noite.
-    </p>
+  <h2 class="section-title">Arquivo das Espécies</h2>
 
-    <!-- ✏️ TROQUE: o seu PRIMEIRO NOME ou um apelido. Também pode apagar.
-         🔒 Nada de sobrenome, escola, cidade ou contato. -->
-    <p class="rodape">Feito com HTML e CSS por Astro ✨</p>
+  <p class="subtitle">
+    Criaturas extraordinárias escondidas na natureza.
+  </p>
 
-  </main>
+  <div class="insect-grid">
 
-  <!--
-    🤖 O ROBÔ QUE ATUALIZA SOZINHO (não precisa mexer nem apagar)
+    <article class="card">
+      <img
+        src="https://images.unsplash.com/photo-1574263867128-a3d5c1b1deaa?auto=format&fit=crop&w=900&q=90"
+        alt="Inseto em fotografia macro">
+      <div class="card-content">
+        <span class="tag">Lepidoptera</span>
+        <h3>Mariposa-Caveira</h3>
+        <p>
+          Uma mariposa conhecida pela marca que lembra
+          uma caveira em seu tórax. Sua aparência
+          tornou essa espécie lendária.
+        </p>
+        <a href="https://pt.wikipedia.org/wiki/Acherontia_atropos" target="_blank">
+          INVESTIGAR ESPÉCIE →
+        </a>
+      </div>
+    </article>
 
-    Isto é JavaScript, a terceira linguagem da web: ela dá COMPORTAMENTO
-    para a página. De 10 em 10 segundos, o robô pergunta para o GitHub
-    se o seu site mudou. Se mudou, ele recarrega a página sozinho.
-    Assim, depois do commit, é só esperar: não precisa apertar F5.
+    <article class="card">
+      <img
+        src=https://https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu3U9EchChBpXenP7qJH34WtjI3ziLKoxLbl7DWg07Tw&s
+        alt="Borboleta em detalhe">
+      <div class="card-content">
+        <span class="tag">Coleoptera</span>
+        <h3>Besouro-Rinoceronte</h3>
+        <p>
+          Possui estruturas semelhantes a chifres
+          e uma aparência intimidadora.
+          É conhecido por sua força.
+        </p>
+        <a href="https://pt.wikipedia.org/wiki/Dynastinae" target="_blank">
+          INVESTIGAR ESPÉCIE →
+        </a>
+      </div>
+    </article>
 
-    No laboratório o robô fica parado (lá o resultado já muda na hora).
-  -->
-  <script>
-    // Aqui o robô guarda o seu site do jeito que ele está agora.
-    let versaoGuardada = null;
+    <article class="card">
+      <img
+        src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=90"
+        alt="Artrópode em fotografia">
+      <div class="card-content">
+        <span class="tag">Arachnida</span>
+        <h3>Aranhas</h3>
+        <p>
+          Predadoras com técnicas de caça variadas,
+          estruturas sensoriais especializadas
+          e comportamentos surpreendentes.
+        </p>
+        <a href="https://pt.wikipedia.org/wiki/Araneae" target="_blank">
+          INVESTIGAR ESPÉCIE →
+        </a>
+      </div>
+    </article>
 
-    // A tarefa do robô: buscar o site de novo e comparar.
-    async function conferir() {
-      try {
-        // Pede o site ao GitHub, sem usar a cópia velha do navegador.
-        const resposta = await fetch(location.pathname + '?robo=' + Date.now(), { cache: 'no-store' });
-        const versaoNova = await resposta.text();
+    <article class="card">
+      <img
+        src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=900&q=90"
+        alt="Inseto em ambiente natural">
+      <div class="card-content">
+        <span class="tag">Mantodea</span>
+        <h3>Louva-a-deus</h3>
+        <p>
+          Um caçador silencioso que utiliza
+          patas dianteiras especializadas
+          para capturar suas presas.
+        </p>
+        <a href="https://pt.wikipedia.org/wiki/Mantodea" target="_blank">
+          INVESTIGAR ESPÉCIE →
+        </a>
+      </div>
+    </article>
 
-        if (versaoGuardada === null) {
-          versaoGuardada = versaoNova;   // primeira vez: só guarda
-        } else if (versaoNova !== versaoGuardada) {
-          location.reload();             // mudou: recarrega a página
-        }
-      } catch (erro) {
-        // Sem internet agora? Tudo bem: tenta de novo daqui a pouco.
-      }
-    }
+  </div>
+</section>
 
-    // Só liga o robô quando o site está no ar (endereço com http).
-    if (location.protocol.startsWith('http')) {
-      conferir();
-      setInterval(conferir, 10000);    // 10000 milissegundos = 10 segundos
-    }
-  </script>
+<section class="about" id="sobre">
+
+  <h2 class="section-title">Sobre o Arquivo</h2>
+
+  <p>
+    Dark Entomology é um espaço dedicado à exploração
+    do universo dos insetos e outros artrópodes.
+    Aqui, a beleza encontra o estranho, revelando
+    as adaptações, os hábitos e as características
+    mais impressionantes dessas criaturas.
+  </p>
+
+</section>
+
+<footer>
+  DARK ENTOMOLOGY © 2026
+  <br><br>
+  A NATUREZA TAMBÉM TEM SEU LADO SOMBRIO.
+</footer>
+
 </body>
 </html>
